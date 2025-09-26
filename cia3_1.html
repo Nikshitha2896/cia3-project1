@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Book</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #d7b899, #a67b5b, #6f4e37);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+    .navbar {
+      background-color: #5c4033;
+    }
+    .card {
+      border-radius: 20px;
+      background-color: #fffaf0;
+      color: #4b2e2e;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+      margin-bottom: 30px;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card img {
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      height: 200px;
+      object-fit: cover;
+    }
+    .modal-content {
+      background-color: #fff8f2;
+      color: #4b2e2e;
+      border-radius: 15px;
+    }
+    .btn-brown {
+      background-color: #8b5e3c;
+      color: #fff;
+      border-radius: 25px;
+    }
+    .btn-brown:hover {
+      background-color: #6f4e37;
+      color: #fdf5e6;
+    }
+    .filter-bar {
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <a class="navbar-brand" href="#">Crumb Chronicles</a>
+  </nav>
+
+  <div class="container my-4">
+    <!-- Filter/Search -->
+    <div class="filter-bar text-center">
+      <input type="text" id="searchInput" class="form-control w-50 mx-auto" placeholder="🔍 Search recipes...">
+    </div>
+
+    <!-- Recipe Listing -->
+    <div class="row" id="recipeList">
+      
+      <!-- Tiramisu -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="tiramisu.jpeg" class="card-img-top" alt="Tiramisu">
+          <div class="card-body text-center">
+            <h5 class="card-title">Tiramisu</h5>
+            <p class="card-text">A creamy Italian dessert with coffee-soaked ladyfingers and mascarpone cream.</p>
+            <button class="btn btn-brown" data-toggle="modal" data-target="#tiramisuModal">View Recipe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Macaron -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="macroon.jpg" class="card-img-top" alt="Macaron">
+          <div class="card-body text-center">
+            <h5 class="card-title">Macaron</h5>
+            <p class="card-text">Delicate French almond cookies with a creamy filling in pretty pastel colors.</p>
+            <button class="btn btn-brown" data-toggle="modal" data-target="#macaronModal">View Recipe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brownie -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="brownie.jpg" class="card-img-top" alt="Brownie">
+          <div class="card-body text-center">
+            <h5 class="card-title">Brownie</h5>
+            <p class="card-text">Rich and fudgy chocolate bars with a gooey texture and crackly top.</p>
+            <button class="btn btn-brown" data-toggle="modal" data-target="#brownieModal">View Recipe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tres Leches -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="tres leches.jpeg" class="card-img-top" alt="Tres Leches">
+          <div class="card-body text-center">
+            <h5 class="card-title">Tres Leches</h5>
+            <p class="card-text">A soft sponge cake soaked in three kinds of milk, topped with whipped cream.</p>
+            <button class="btn btn-brown" data-toggle="modal" data-target="#tresModal">View Recipe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brookies -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="brookies.webp" class="card-img-top" alt="Brookies">
+          <div class="card-body text-center">
+            <h5 class="card-title">Brookies</h5>
+            <p class="card-text">The perfect mashup of fudgy brownies and chewy chocolate chip cookies.</p>
+            <button class="btn btn-brown" data-toggle="modal" data-target="#brookieModal">View Recipe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Choco Pie -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="chocopie.jpg" class="card-img-top" alt="Choco Pie">
+          <div class="card-body text-center">
+            <h5 class="card-title">Choco Pie</h5>
+            <p class="card-text">Soft sponge cakes with a fluffy marshmallow filling, covered in chocolate.</p>
+            <button class="btn btn-brown" data-toggle="modal" data-target="#chocoPieModal">View Recipe</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modals for Recipes -->
+
+  <!-- Tiramisu Modal -->
+  <div class="modal fade" id="tiramisuModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content p-4">
+      <h5>🍮 Tiramisu Recipe</h5>
+      <h6>Ingredients:</h6>
+      <ul><li>200g ladyfingers</li><li>250g mascarpone</li><li>3 eggs</li><li>100g sugar</li><li>2 cups espresso</li><li>Cocoa powder</li></ul>
+      <h6>Steps:</h6>
+      <ol><li>Brew coffee and cool.</li><li>Mix yolks, sugar, mascarpone.</li><li>Whip whites, fold in.</li><li>Layer coffee-dipped ladyfingers and cream.</li><li>Chill and dust with cocoa.</li></ol>
+    </div></div>
+  </div>
+
+  <!-- Macaron Modal -->
+  <div class="modal fade" id="macaronModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content p-4">
+      <h5>🍪 Macaron Recipe</h5>
+      <h6>Ingredients:</h6>
+      <ul><li>200g powdered sugar</li><li>100g almond flour</li><li>3 egg whites</li><li>50g sugar</li><li>Food coloring</li><li>Buttercream</li></ul>
+      <h6>Steps:</h6>
+      <ol><li>Sift almond flour & sugar.</li><li>Whip whites, add sugar, fold dry mix.</li><li>Pipe, rest 30 min.</li><li>Bake 15 min.</li><li>Fill with buttercream.</li></ol>
+    </div></div>
+  </div>
+
+  <!-- Brownie Modal -->
+  <div class="modal fade" id="brownieModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content p-4">
+      <h5>🍫 Brownie Recipe</h5>
+      <h6>Ingredients:</h6>
+      <ul><li>200g chocolate</li><li>150g butter</li><li>200g sugar</li><li>3 eggs</li><li>100g flour</li><li>Salt</li></ul>
+      <h6>Steps:</h6>
+      <ol><li>Melt chocolate & butter.</li><li>Mix sugar, eggs.</li><li>Fold flour, salt.</li><li>Bake 180°C, 25 min.</li><li>Cool, slice.</li></ol>
+    </div></div>
+  </div>
+
+  <!-- Tres Leches Modal -->
+  <div class="modal fade" id="tresModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content p-4">
+      <h5>🥛 Tres Leches Recipe</h5>
+      <h6>Ingredients:</h6>
+      <ul><li>Sponge cake</li><li>1 cup evaporated milk</li><li>1 cup condensed milk</li><li>1 cup whole milk</li><li>Whipped cream</li></ul>
+      <h6>Steps:</h6>
+      <ol><li>Bake sponge cake.</li><li>Mix 3 milks.</li><li>Pour over cake.</li><li>Chill 2 hrs.</li><li>Top with cream.</li></ol>
+    </div></div>
+  </div>
+
+  <!-- Brookies Modal -->
+  <div class="modal fade" id="brookieModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content p-4">
+      <h5>🍪🍫 Brookies Recipe</h5>
+      <h6>Ingredients:</h6>
+      <ul><li>Brownie batter</li><li>Cookie dough</li><li>Choc chips</li></ul>
+      <h6>Steps:</h6>
+      <ol><li>Make brownie batter.</li><li>Make cookie dough.</li><li>Layer in pan.</li><li>Bake 175°C, 25 min.</li></ol>
+    </div></div>
+  </div>
+
+  <!-- Choco Pie Modal -->
+  <div class="modal fade" id="chocoPieModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content p-4">
+      <h5>🍫🥧 Choco Pie Recipe</h5>
+      <h6>Ingredients:</h6>
+      <ul>
+        <li>2 sponge cake layers</li>
+        <li>1 cup marshmallow fluff</li>
+        <li>200g dark chocolate (melted)</li>
+      </ul>
+      <h6>Steps:</h6>
+      <ol>
+        <li>Spread marshmallow fluff between sponge cakes.</li>
+        <li>Dip or coat cakes in melted chocolate.</li>
+        <li>Let set until firm.</li>
+        <li>Enjoy soft & gooey Choco Pie!</li>
+      </ol>
+    </div></div>
+  </div>
+
+  <!-- Bootstrap + jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple search filter
+    $("#searchInput").on("keyup", function () {
+      let value = $(this).val().toLowerCase();
+      $("#recipeList .card").filter(function () {
+        $(this).parent().toggle($(this).text().toLowerCase().indexOf(value) > -1)
+      });
+    });
+  </script>
+</body>
+</html>
